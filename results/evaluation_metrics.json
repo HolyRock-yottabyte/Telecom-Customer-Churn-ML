@@ -1,0 +1,692 @@
+{
+  "environment": {
+    "Python": "3.12.9",
+    "OS": "Windows 11",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.7",
+    "seaborn": "0.13.2",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.16.2",
+    "shap": "0.54.1",
+    "random_state": 42
+  },
+  "dataset": {
+    "file": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+    "rows": 7043,
+    "columns": 21,
+    "duplicates_rows": 0,
+    "duplicates_id": 0,
+    "total_charges_blank_count": 11,
+    "churn_yes_count": 1869,
+    "churn_no_count": 5174,
+    "churn_rate_pct": 26.54,
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "train_churn_rate_pct": 26.54,
+    "test_churn_rate_pct": 26.54
+  },
+  "eda_train_rates": {
+    "Contract": {
+      "Month-to-month": {
+        "count": 3102,
+        "churn_rate_pct": 42.75
+      },
+      "One year": {
+        "count": 1173,
+        "churn_rate_pct": 11.08
+      },
+      "Two year": {
+        "count": 1359,
+        "churn_rate_pct": 2.87
+      }
+    },
+    "InternetService": {
+      "DSL": {
+        "count": 1937,
+        "churn_rate_pct": 18.69
+      },
+      "Fiber optic": {
+        "count": 2483,
+        "churn_rate_pct": 42.09
+      },
+      "No": {
+        "count": 1214,
+        "churn_rate_pct": 7.25
+      }
+    },
+    "PaymentMethod": {
+      "Bank transfer (automatic)": {
+        "count": 1244,
+        "churn_rate_pct": 16.16
+      },
+      "Credit card (automatic)": {
+        "count": 1213,
+        "churn_rate_pct": 14.92
+      },
+      "Electronic check": {
+        "count": 1891,
+        "churn_rate_pct": 45.74
+      },
+      "Mailed check": {
+        "count": 1286,
+        "churn_rate_pct": 19.28
+      }
+    },
+    "TechSupport": {
+      "No": {
+        "count": 2771,
+        "churn_rate_pct": 41.75
+      },
+      "No internet service": {
+        "count": 1214,
+        "churn_rate_pct": 7.25
+      },
+      "Yes": {
+        "count": 1649,
+        "churn_rate_pct": 15.16
+      }
+    },
+    "OnlineSecurity": {
+      "No": {
+        "count": 2797,
+        "churn_rate_pct": 41.94
+      },
+      "No internet service": {
+        "count": 1214,
+        "churn_rate_pct": 7.25
+      },
+      "Yes": {
+        "count": 1623,
+        "churn_rate_pct": 14.42
+      }
+    },
+    "SeniorCitizen": {
+      "0": {
+        "count": 4714,
+        "churn_rate_pct": 23.7
+      },
+      "1": {
+        "count": 920,
+        "churn_rate_pct": 41.09
+      }
+    },
+    "PaperlessBilling": {
+      "No": {
+        "count": 2303,
+        "churn_rate_pct": 16.02
+      },
+      "Yes": {
+        "count": 3331,
+        "churn_rate_pct": 33.8
+      }
+    }
+  },
+  "eda_train_numeric": {
+    "tenure": {
+      "no_median": 38.0,
+      "yes_median": 10.0,
+      "no_mean": 37.59,
+      "yes_mean": 18.36
+    },
+    "MonthlyCharges": {
+      "no_median": 64.4,
+      "yes_median": 79.95,
+      "no_mean": 61.34,
+      "yes_mean": 74.86
+    },
+    "TotalCharges": {
+      "no_median": 1691.9,
+      "yes_median": 740.3,
+      "no_mean": 2569.69,
+      "yes_mean": 1564.59
+    }
+  },
+  "feature_engineering_cv": [
+    {
+      "Model": "Lojistik Regresyon (balanced)",
+      "Özellik Seti": "Orijinal (19 özellik)",
+      "CV F1 Ort.": 0.6286,
+      "CV F1 Std.": 0.0232,
+      "CV ROC-AUC": 0.846,
+      "CV AP": 0.66
+    },
+    {
+      "Model": "Lojistik Regresyon (balanced)",
+      "Özellik Seti": "Türetilmiş (+7 özellik)",
+      "CV F1 Ort.": 0.6276,
+      "CV F1 Std.": 0.0199,
+      "CV ROC-AUC": 0.8457,
+      "CV AP": 0.6619
+    },
+    {
+      "Model": "Random Forest (balanced)",
+      "Özellik Seti": "Orijinal (19 özellik)",
+      "CV F1 Ort.": 0.6356,
+      "CV F1 Std.": 0.0144,
+      "CV ROC-AUC": 0.8473,
+      "CV AP": 0.6597
+    },
+    {
+      "Model": "Random Forest (balanced)",
+      "Özellik Seti": "Türetilmiş (+7 özellik)",
+      "CV F1 Ort.": 0.628,
+      "CV F1 Std.": 0.015,
+      "CV ROC-AUC": 0.846,
+      "CV AP": 0.6618
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Özellik Seti": "Orijinal (19 özellik)",
+      "CV F1 Ort.": 0.5902,
+      "CV F1 Std.": 0.0223,
+      "CV ROC-AUC": 0.8477,
+      "CV AP": 0.6678
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Özellik Seti": "Türetilmiş (+7 özellik)",
+      "CV F1 Ort.": 0.5685,
+      "CV F1 Std.": 0.022,
+      "CV ROC-AUC": 0.8481,
+      "CV AP": 0.6691
+    }
+  ],
+  "class_imbalance_cv": [
+    {
+      "Model": "Lojistik Regresyon",
+      "Sınıf Ağırlığı": "Ağırlıksız (None)",
+      "CV Accuracy": 0.8026,
+      "CV Precision": 0.6547,
+      "CV Recall": 0.5431,
+      "CV F1": 0.593,
+      "CV ROC-AUC": 0.8461
+    },
+    {
+      "Model": "Lojistik Regresyon",
+      "Sınıf Ağırlığı": "Dengeli (balanced)",
+      "CV Accuracy": 0.7488,
+      "CV Precision": 0.5174,
+      "CV Recall": 0.8013,
+      "CV F1": 0.6286,
+      "CV ROC-AUC": 0.846
+    },
+    {
+      "Model": "Karar Ağacı (max_depth=5)",
+      "Sınıf Ağırlığı": "Ağırlıksız (None)",
+      "CV Accuracy": 0.7914,
+      "CV Precision": 0.6345,
+      "CV Recall": 0.513,
+      "CV F1": 0.5649,
+      "CV ROC-AUC": 0.8288
+    },
+    {
+      "Model": "Karar Ağacı (max_depth=5)",
+      "Sınıf Ağırlığı": "Dengeli (balanced)",
+      "CV Accuracy": 0.7421,
+      "CV Precision": 0.5097,
+      "CV Recall": 0.7773,
+      "CV F1": 0.6152,
+      "CV ROC-AUC": 0.8275
+    },
+    {
+      "Model": "Random Forest (max_depth=10)",
+      "Sınıf Ağırlığı": "Ağırlıksız (None)",
+      "CV Accuracy": 0.8053,
+      "CV Precision": 0.6787,
+      "CV Recall": 0.5077,
+      "CV F1": 0.5804,
+      "CV ROC-AUC": 0.8462
+    },
+    {
+      "Model": "Random Forest (max_depth=10)",
+      "Sınıf Ağırlığı": "Dengeli (balanced)",
+      "CV Accuracy": 0.7721,
+      "CV Precision": 0.5524,
+      "CV Recall": 0.7492,
+      "CV F1": 0.6356,
+      "CV ROC-AUC": 0.8473
+    }
+  ],
+  "default_cv": [
+    {
+      "Model (Varsayılan)": "Dummy Classifier",
+      "Eğitim F1": 0.0,
+      "CV Accuracy": 0.7346,
+      "CV Precision": 0.0,
+      "CV Recall": 0.0,
+      "CV F1 Ort.": 0.0,
+      "CV F1 Std.": 0.0,
+      "CV ROC-AUC": 0.5,
+      "CV AP": 0.2654,
+      "5-Kat Süre (sn)": 0.16
+    },
+    {
+      "Model (Varsayılan)": "Logistic Regression",
+      "Eğitim F1": 0.6026,
+      "CV Accuracy": 0.8026,
+      "CV Precision": 0.6547,
+      "CV Recall": 0.5431,
+      "CV F1 Ort.": 0.593,
+      "CV F1 Std.": 0.0298,
+      "CV ROC-AUC": 0.8461,
+      "CV AP": 0.6614,
+      "5-Kat Süre (sn)": 0.19
+    },
+    {
+      "Model (Varsayılan)": "Decision Tree",
+      "Eğitim F1": 0.9968,
+      "CV Accuracy": 0.7286,
+      "CV Precision": 0.4891,
+      "CV Recall": 0.497,
+      "CV F1 Ort.": 0.4926,
+      "CV F1 Std.": 0.0098,
+      "CV ROC-AUC": 0.6548,
+      "CV AP": 0.3767,
+      "5-Kat Süre (sn)": 0.21
+    },
+    {
+      "Model (Varsayılan)": "Random Forest",
+      "Eğitim F1": 0.9968,
+      "CV Accuracy": 0.7854,
+      "CV Precision": 0.6275,
+      "CV Recall": 0.4749,
+      "CV F1 Ort.": 0.5402,
+      "CV F1 Std.": 0.0174,
+      "CV ROC-AUC": 0.8201,
+      "CV AP": 0.6105,
+      "5-Kat Süre (sn)": 1.81
+    },
+    {
+      "Model (Varsayılan)": "Gradient Boosting",
+      "Eğitim F1": 0.6481,
+      "CV Accuracy": 0.8033,
+      "CV Precision": 0.6606,
+      "CV Recall": 0.5338,
+      "CV F1 Ort.": 0.5902,
+      "CV F1 Std.": 0.0223,
+      "CV ROC-AUC": 0.8477,
+      "CV AP": 0.6678,
+      "5-Kat Süre (sn)": 1.44
+    }
+  ],
+  "tuning_summary": [
+    {
+      "Model": "Logistic Regression",
+      "Varsayılan CV F1": 0.593,
+      "Optimize CV F1": 0.6289,
+      "F1 Artışı": 0.0359,
+      "CV F1 Std.": 0.0213,
+      "Eğitim F1": 0.6338,
+      "Aşırı Öğrenme Farkı": 0.0049,
+      "CV ROC-AUC": 0.8454,
+      "CV AP": 0.6592,
+      "Eğitim Süresi (sn)": 0.092,
+      "En İyi Parametreler": "{'C': 0.1, 'class_weight': 'balanced'}"
+    },
+    {
+      "Model": "Decision Tree",
+      "Varsayılan CV F1": 0.4926,
+      "Optimize CV F1": 0.6194,
+      "F1 Artışı": 0.1268,
+      "CV F1 Std.": 0.0182,
+      "Eğitim F1": 0.6223,
+      "Aşırı Öğrenme Farkı": 0.003,
+      "CV ROC-AUC": 0.8151,
+      "CV AP": 0.558,
+      "Eğitim Süresi (sn)": 0.052,
+      "En İyi Parametreler": "{'class_weight': 'balanced', 'max_depth': 3, 'min_samples_leaf': 5, 'min_samples_split': 2}"
+    },
+    {
+      "Model": "Random Forest",
+      "Varsayılan CV F1": 0.5402,
+      "Optimize CV F1": 0.6343,
+      "F1 Artışı": 0.0941,
+      "CV F1 Std.": 0.0121,
+      "Eğitim F1": 0.7043,
+      "Aşırı Öğrenme Farkı": 0.07,
+      "CV ROC-AUC": 0.8474,
+      "CV AP": 0.66,
+      "Eğitim Süresi (sn)": 1.529,
+      "En İyi Parametreler": "{'class_weight': 'balanced', 'max_depth': 10, 'max_features': 'sqrt', 'min_samples_leaf': 8, 'n_estimators': 300}"
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Varsayılan CV F1": 0.5902,
+      "Optimize CV F1": 0.5912,
+      "F1 Artışı": 0.001,
+      "CV F1 Std.": 0.0217,
+      "Eğitim F1": 0.6343,
+      "Aşırı Öğrenme Farkı": 0.0432,
+      "CV ROC-AUC": 0.8496,
+      "CV AP": 0.6705,
+      "Eğitim Süresi (sn)": 2.236,
+      "En İyi Parametreler": "{'learning_rate': 0.05, 'max_depth': 3, 'min_samples_leaf': 10, 'n_estimators': 150}"
+    }
+  ],
+  "selected_model": "Random Forest",
+  "model_comparison": [
+    {
+      "Model": "Dummy Classifier",
+      "CV F1 Ort.": 0.0,
+      "CV F1 Std.": 0.0,
+      "Test Accuracy": 0.7346,
+      "Test Precision": 0.0,
+      "Test Recall": 0.0,
+      "Test F1": 0.0,
+      "Test Specificity": 1.0,
+      "Test Balanced Acc.": 0.5,
+      "Test ROC-AUC": 0.5,
+      "Test Average Precision": 0.2654,
+      "Test Brier Score": 0.2654,
+      "Eğitim Süresi (sn)": 0.04
+    },
+    {
+      "Model": "Logistic Regression",
+      "CV F1 Ort.": 0.6289,
+      "CV F1 Std.": 0.0213,
+      "Test Accuracy": 0.7417,
+      "Test Precision": 0.5087,
+      "Test Recall": 0.7861,
+      "Test F1": 0.6176,
+      "Test Specificity": 0.7256,
+      "Test Balanced Acc.": 0.7559,
+      "Test ROC-AUC": 0.8407,
+      "Test Average Precision": 0.6329,
+      "Test Brier Score": 0.1686,
+      "Eğitim Süresi (sn)": 0.092
+    },
+    {
+      "Model": "Decision Tree",
+      "CV F1 Ort.": 0.6194,
+      "CV F1 Std.": 0.0182,
+      "Test Accuracy": 0.7459,
+      "Test Precision": 0.514,
+      "Test Recall": 0.7834,
+      "Test F1": 0.6208,
+      "Test Specificity": 0.7324,
+      "Test Balanced Acc.": 0.7579,
+      "Test ROC-AUC": 0.8144,
+      "Test Average Precision": 0.5477,
+      "Test Brier Score": 0.1744,
+      "Eğitim Süresi (sn)": 0.052
+    },
+    {
+      "Model": "Random Forest",
+      "CV F1 Ort.": 0.6343,
+      "CV F1 Std.": 0.0121,
+      "Test Accuracy": 0.763,
+      "Test Precision": 0.537,
+      "Test Recall": 0.7754,
+      "Test F1": 0.6346,
+      "Test Specificity": 0.7585,
+      "Test Balanced Acc.": 0.7669,
+      "Test ROC-AUC": 0.8443,
+      "Test Average Precision": 0.6554,
+      "Test Brier Score": 0.1563,
+      "Eğitim Süresi (sn)": 1.529
+    },
+    {
+      "Model": "Gradient Boosting",
+      "CV F1 Ort.": 0.5912,
+      "CV F1 Std.": 0.0217,
+      "Test Accuracy": 0.807,
+      "Test Precision": 0.6783,
+      "Test Recall": 0.5187,
+      "Test F1": 0.5879,
+      "Test Specificity": 0.9111,
+      "Test Balanced Acc.": 0.7149,
+      "Test ROC-AUC": 0.8467,
+      "Test Average Precision": 0.6657,
+      "Test Brier Score": 0.1349,
+      "Eğitim Süresi (sn)": 2.236
+    }
+  ],
+  "confusion_matrices": {
+    "Dummy Classifier": {
+      "TN": 1035,
+      "FP": 0,
+      "FN": 374,
+      "TP": 0
+    },
+    "Logistic Regression": {
+      "TN": 751,
+      "FP": 284,
+      "FN": 80,
+      "TP": 294
+    },
+    "Decision Tree": {
+      "TN": 758,
+      "FP": 277,
+      "FN": 81,
+      "TP": 293
+    },
+    "Random Forest": {
+      "TN": 785,
+      "FP": 250,
+      "FN": 84,
+      "TP": 290
+    },
+    "Gradient Boosting": {
+      "TN": 943,
+      "FP": 92,
+      "FN": 180,
+      "TP": 194
+    }
+  },
+  "threshold_optimization": {
+    "oof_optimal_threshold": 0.46,
+    "oof_best_f1": 0.638,
+    "test_comparison": [
+      {
+        "Strateji": "Varsayılan Eşik (0,50)",
+        "Eşik": 0.5,
+        "Tespit Edilen Riskli (TP)": 290,
+        "Kaçırılan Riskli (FN)": 84,
+        "Yanlış Alarm (FP)": 250,
+        "Doğru Negatif (TN)": 785,
+        "Precision": 0.537,
+        "Recall": 0.7754,
+        "F1-Score": 0.6346
+      },
+      {
+        "Strateji": "OOF Optimize Eşik (0.46)",
+        "Eşik": 0.46,
+        "Tespit Edilen Riskli (TP)": 301,
+        "Kaçırılan Riskli (FN)": 73,
+        "Yanlış Alarm (FP)": 279,
+        "Doğru Negatif (TN)": 756,
+        "Precision": 0.519,
+        "Recall": 0.8048,
+        "F1-Score": 0.631
+      }
+    ]
+  },
+  "xai_top_original_shap": [
+    {
+      "feature": "Contract",
+      "mean_abs_shap": 0.1153
+    },
+    {
+      "feature": "InternetService",
+      "mean_abs_shap": 0.0639
+    },
+    {
+      "feature": "OnlineSecurity",
+      "mean_abs_shap": 0.0532
+    },
+    {
+      "feature": "tenure",
+      "mean_abs_shap": 0.0529
+    },
+    {
+      "feature": "TechSupport",
+      "mean_abs_shap": 0.0419
+    },
+    {
+      "feature": "TotalCharges",
+      "mean_abs_shap": 0.0336
+    },
+    {
+      "feature": "PaymentMethod",
+      "mean_abs_shap": 0.0336
+    },
+    {
+      "feature": "OnlineBackup",
+      "mean_abs_shap": 0.0233
+    },
+    {
+      "feature": "MonthlyCharges",
+      "mean_abs_shap": 0.0206
+    },
+    {
+      "feature": "PaperlessBilling",
+      "mean_abs_shap": 0.0176
+    }
+  ],
+  "xai_top_permutation_f1": [
+    {
+      "feature": "Contract",
+      "mean_f1_drop": 0.0941,
+      "std": 0.0119
+    },
+    {
+      "feature": "tenure",
+      "mean_f1_drop": 0.0313,
+      "std": 0.0079
+    },
+    {
+      "feature": "InternetService",
+      "mean_f1_drop": 0.0282,
+      "std": 0.0083
+    },
+    {
+      "feature": "TotalCharges",
+      "mean_f1_drop": 0.0225,
+      "std": 0.0075
+    },
+    {
+      "feature": "OnlineSecurity",
+      "mean_f1_drop": 0.0068,
+      "std": 0.005
+    },
+    {
+      "feature": "PaperlessBilling",
+      "mean_f1_drop": 0.0043,
+      "std": 0.0022
+    },
+    {
+      "feature": "TechSupport",
+      "mean_f1_drop": 0.0029,
+      "std": 0.0034
+    },
+    {
+      "feature": "gender",
+      "mean_f1_drop": 0.0011,
+      "std": 0.0032
+    },
+    {
+      "feature": "MonthlyCharges",
+      "mean_f1_drop": 0.0005,
+      "std": 0.0038
+    },
+    {
+      "feature": "PaymentMethod",
+      "mean_f1_drop": -0.0004,
+      "std": 0.0071
+    }
+  ],
+  "individual_cases": [
+    {
+      "Risk Profili": "Düşük Tahmini Risk",
+      "Anonim ID": "Müşteri-1038",
+      "Sözleşme": "Two year",
+      "Süre (Ay)": 72,
+      "İnternet": "Fiber optic",
+      "Teknik Destek": "No",
+      "Güvenlik": "Yes",
+      "Aylık Ücret ($)": 101.3,
+      "Ödeme Yöntemi": "Bank transfer (automatic)",
+      "Tahmini Risk Skoru": 0.1001,
+      "Tahmini Sınıf (0,50)": "Kalan (0)",
+      "Gerçek Sınıf": "Kalan (0)",
+      "Başlıca SHAP Katkıları": "Contract_Month-to-month (-0.111); tenure (-0.101); Contract_Two year (-0.094)"
+    },
+    {
+      "Risk Profili": "Orta Tahmini Risk",
+      "Anonim ID": "Müşteri-0237",
+      "Sözleşme": "Month-to-month",
+      "Süre (Ay)": 54,
+      "İnternet": "Fiber optic",
+      "Teknik Destek": "Yes",
+      "Güvenlik": "No",
+      "Aylık Ücret ($)": 111.1,
+      "Ödeme Yöntemi": "Electronic check",
+      "Tahmini Risk Skoru": 0.4999,
+      "Tahmini Sınıf (0,50)": "Kalan (0)",
+      "Gerçek Sınıf": "Churn (1)",
+      "Başlıca SHAP Katkıları": "tenure (-0.079); TotalCharges (-0.054); Contract_Month-to-month (+0.048)"
+    },
+    {
+      "Risk Profili": "Yüksek Tahmini Risk",
+      "Anonim ID": "Müşteri-0101",
+      "Sözleşme": "Month-to-month",
+      "Süre (Ay)": 14,
+      "İnternet": "Fiber optic",
+      "Teknik Destek": "No",
+      "Güvenlik": "No",
+      "Aylık Ücret ($)": 104.85,
+      "Ödeme Yöntemi": "Electronic check",
+      "Tahmini Risk Skoru": 0.8487,
+      "Tahmini Sınıf (0,50)": "Churn (1)",
+      "Gerçek Sınıf": "Churn (1)",
+      "Başlıca SHAP Katkıları": "Contract_Month-to-month (+0.053); InternetService_Fiber optic (+0.046); PaymentMethod_Electronic check (+0.028)"
+    }
+  ],
+  "cost_sensitive_scenarios": [
+    {
+      "Maliyet Oranı (C_FN : C_FP)": "1:1",
+      "OOF Optimal Eşik": 0.67,
+      "Test FN (Opt)": 160,
+      "Test FP (Opt)": 117,
+      "Test Recall (Opt)": 0.5722,
+      "Test Precision (Opt)": 0.6465,
+      "Varsayımsal Test Maliyeti (Opt)": 277,
+      "Varsayımsal Test Maliyeti (0,50)": 334,
+      "Göreceli Maliyet Farkı (%)": -17.1
+    },
+    {
+      "Maliyet Oranı (C_FN : C_FP)": "3:1",
+      "OOF Optimal Eşik": 0.44,
+      "Test FN (Opt)": 70,
+      "Test FP (Opt)": 295,
+      "Test Recall (Opt)": 0.8128,
+      "Test Precision (Opt)": 0.5075,
+      "Varsayımsal Test Maliyeti (Opt)": 505,
+      "Varsayımsal Test Maliyeti (0,50)": 502,
+      "Göreceli Maliyet Farkı (%)": 0.6
+    },
+    {
+      "Maliyet Oranı (C_FN : C_FP)": "5:1",
+      "OOF Optimal Eşik": 0.32,
+      "Test FN (Opt)": 41,
+      "Test FP (Opt)": 404,
+      "Test Recall (Opt)": 0.8904,
+      "Test Precision (Opt)": 0.4518,
+      "Varsayımsal Test Maliyeti (Opt)": 609,
+      "Varsayımsal Test Maliyeti (0,50)": 670,
+      "Göreceli Maliyet Farkı (%)": -9.1
+    },
+    {
+      "Maliyet Oranı (C_FN : C_FP)": "10:1",
+      "OOF Optimal Eşik": 0.17,
+      "Test FN (Opt)": 12,
+      "Test FP (Opt)": 616,
+      "Test Recall (Opt)": 0.9679,
+      "Test Precision (Opt)": 0.3701,
+      "Varsayımsal Test Maliyeti (Opt)": 736,
+      "Varsayımsal Test Maliyeti (0,50)": 1090,
+      "Göreceli Maliyet Farkı (%)": -32.5
+    }
+  ]
+}
